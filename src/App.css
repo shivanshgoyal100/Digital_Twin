@@ -1,0 +1,371 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Layout Setup for Knuth Digital Twin */
+
+:root {
+  --knuth-bg: #FAF7F2;
+  --knuth-accent: #96331B;
+  --knuth-text: #2C2523;
+  --knuth-border: #EFEAE2;
+  --knuth-secondary: #8A8077;
+}
+
+/* Base Document Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #121110 !important; /* Forces dark background outside the frame */
+  color: var(--knuth-text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Specific Font Mapping */
+.font-serif-knuth {
+  font-family: 'EB Garamond', Georgia, serif !important;
+}
+
+/* Hide scrollbars globally across layouts */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Forced Layout Structure Elements */
+.app-viewport-chassis {
+  width: 100%;
+  max-width: 412px;
+  height: 840px;
+  background-color: var(--knuth-bg);
+  border: 1px solid #2d2a29;
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+
+.branding-header {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--knuth-border);
+}
+
+.nav-pill-box {
+  background-color: var(--knuth-border);
+  padding: 4px;
+  border-radius: 9999px;
+  display: flex;
+  gap: 2px;
+}
+
+.nav-pill-btn {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.nav-pill-btn.active {
+  background-color: var(--knuth-bg);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  font-weight: 600;
+}
+
+.main-viewport-content {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.system-dark-footer {
+  background-color: #1A1817;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #0a0909;
+}
+
+.system-footer-backbtn {
+  background-color: #2D2A29;
+  color: #e5e5e5;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Custom Interactive UI Shapes */
+.knuth-red-btn {
+  width: 100%;
+  background-color: var(--knuth-accent);
+  color: #FAF7F2;
+  border-radius: 9999px;
+  padding: 14px 24px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.knuth-outline-btn {
+  width: 100%;
+  background-color: transparent;
+  color: var(--knuth-text);
+  border-radius: 9999px;
+  padding: 14px 24px;
+  border: 1px solid #DCD3C5;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.chat-bubble-knuth {
+  background-color: white;
+  border: 1px solid var(--knuth-border);
+  padding: 16px;
+  border-radius: 16px;
+  border-top-left-radius: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.suggestion-chip {
+  text-align: left;
+  font-size: 12px;
+  color: #7A6F66;
+  border: 1px solid #DCD3C5;
+  background-color: rgba(255, 255, 255, 0.6);
+  padding: 10px 16px;
+  border-radius: 9999px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.voice-orb-button {
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  background-color: var(--knuth-accent);
+  color: white;
+  border: none;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(150, 51, 27, 0.3);
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+/* ================================= */
+/* HOME PAGE */
+/* ================================= */
+
+.knuth-hero-image {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto;
+  border: 6px solid #EFEAE2;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.home-buttons {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ================================= */
+/* VOICE CHAT PAGE */
+/* ================================= */
+
+.voice-chat-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  height: 100%;
+}
+
+.voice-header {
+  text-align: center;
+}
+
+.voice-section-tag {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #A2978E;
+}
+
+.voice-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 34px;
+  color: #2C2523;
+  margin-top: 8px;
+}
+
+.voice-description {
+  color: #7A6F66;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 300px;
+  margin-top: 10px;
+}
+
+/* ================================= */
+/* KNUTH IMAGE */
+/* ================================= */
+
+.voice-avatar-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.voice-avatar {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #EFEAE2;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ================================= */
+/* VOICE ORB */
+/* ================================= */
+
+.voice-orb-container {
+  margin: 10px 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* Override existing orb */
+
+.voice-orb-button {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: #96331B;
+  color: white;
+  border: none;
+  font-size: 48px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation: pulse 2s infinite;
+
+  box-shadow:
+    0 0 0 0 rgba(150,51,27,.4);
+}
+
+.voice-orb-button:hover {
+  transform: scale(1.03);
+}
+
+@keyframes pulse {
+
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 0 rgba(150,51,27,.4);
+  }
+
+  70% {
+    transform: scale(1.05);
+    box-shadow:
+      0 0 0 35px rgba(150,51,27,0);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 0 rgba(150,51,27,0);
+  }
+}
+
+/* ================================= */
+/* TRANSCRIPT BOX */
+/* ================================= */
+
+.voice-panel {
+  width: 100%;
+  background: white;
+  border: 1px solid #EFEAE2;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.voice-panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #96331B;
+  margin-bottom: 10px;
+}
+
+.voice-panel-content {
+  min-height: 60px;
+  color: #2C2523;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* ================================= */
+/* MOBILE */
+/* ================================= */
+
+@media (max-width: 480px) {
+
+  .voice-title {
+    font-size: 28px;
+  }
+
+  .voice-avatar {
+    width: 120px;
+    height: 120px;
+  }
+
+  .voice-orb-button {
+    width: 130px;
+    height: 130px;
+    font-size: 38px;
+  }
+}
